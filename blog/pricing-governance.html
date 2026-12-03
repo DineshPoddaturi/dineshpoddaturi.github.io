@@ -1,0 +1,343 @@
+<!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-73TQ3W78YM"></script>
+		<script>
+		  window.dataLayer = window.dataLayer || [];
+		  function gtag(){dataLayer.push(arguments);}
+		  gtag('js', new Date());
+		  gtag('config', 'G-73TQ3W78YM');
+		</script>
+
+		<title>Optimization Without Governance Is Not Optimization | Dinesh R Poddaturi</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="A pricing system can have an objective, constraints, guardrails, and experiments, and still be out of control if no one owns what happens after prices go live. This post covers how to tell noise, bias, and real changes in market behavior apart, when a constraint is doing the work, and what governance actually decides." />
+		<meta property="og:title" content="Optimization Without Governance Is Not Optimization" />
+		<meta property="og:description" content="A pricing system can have an objective, constraints, guardrails, and experiments, and still be out of control if no one owns what happens after prices go live. This post covers how to tell noise, bias, and real changes in market behavior apart, when a constraint is doing the work, and what governance actually decides." />
+		<meta property="og:url" content="https://dineshpoddaturi.github.io/blog/pricing-governance.html" />
+		<meta property="og:type" content="article" />
+		<link rel="icon" type="image/png" href="../favicon.png" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+	</head>
+	<body class="is-preload">
+
+		<div id="wrapper">
+
+			<div id="main">
+				<div class="inner">
+
+					<section>
+						<header class="main">
+							<h1>Optimization Without Governance Is Not Optimization</h1>
+						</header>
+
+						<p style="color: #888; font-size: 0.85rem;">
+							December 2026 &nbsp;|&nbsp; Pricing &nbsp;|&nbsp; Pricing Systems &nbsp;|&nbsp;
+							<a href="../blog.html">&larr; Back to Blog</a>
+						</p>
+
+						<p align="justify" style="font-style: italic;">
+							Earlier posts covered <a href="pricing-model-vs-system.html">the difference between a pricing
+							model and a pricing system</a>, <a href="objective-function-pricing.html">why the objective
+							function decides what an optimizer does</a>, and <a href="guardrails-experimentation.html">how
+							guardrails protect what an experiment is not trying to move</a>. This post is about what happens
+							after the system goes live, when the market stops behaving exactly the way the model expected.
+						</p>
+
+						<hr class="major" />
+
+						<h2>Every Piece Working, No One in Control</h2>
+
+						<p align="justify">
+							A commercial pricing system has several parts. An objective tells the optimizer what to maximize.
+							Constraints set floors, ceilings, and limits on how far a price can move at once. Guardrails protect
+							metrics like retention or cancellations. An experiment framework tests changes before they ship.
+						</p>
+
+						<p align="justify">
+							In most organizations, different people own different parts. One team maintains the demand model.
+							Another sets the floors and ceilings with the business. Another runs the experiments. Each one can
+							do its job well, and locally everything can look fine. The model fits, the constraints hold, and the
+							tests are clean.
+						</p>
+
+						<p align="justify">
+							But often no one is responsible for how the parts work together once prices are live.
+						</p>
+
+						<div style="background: #f8f8f8; padding: 1.5rem; border-left: 4px solid #f56a6a; margin: 2rem 0;">
+							<p style="margin: 0; font-style: italic;">
+								The model can be right and every component can work. The system is still out of control if no
+								one owns what happens after the price goes live.
+							</p>
+						</div>
+
+						<hr />
+
+						<h2>The Gap Between Prediction and Market</h2>
+
+						<p align="justify">
+							Say the system recommends a price, and the business adopts it. The model expected a certain
+							response. The market responds a little differently.
+						</p>
+
+						<p align="justify">
+							That gap is normal. A demand model is estimated on past data, and an experiment measures one
+							period under one set of conditions. As an earlier post on
+							<a href="wrong-question-experiment.html">experiments at scale</a> covered, conditions change once a
+							decision reaches the whole market. Competitors react, the customer mix shifts, and seasons turn.
+						</p>
+
+						<p align="justify">
+							What matters is what happens next.
+						</p>
+
+						<hr />
+
+						<h2>Three Sources of the Gap</h2>
+
+						<p align="justify">
+							A gap between predicted and realized outcomes usually comes from one of three places.
+						</p>
+
+						<h3>Noise</h3>
+
+						<p align="justify">
+							Track the prediction error, realized minus predicted, over a rolling window. If it bounces around
+							zero without a persistent pattern over time or across segments such as regions or products, it is
+							consistent with noise. Reacting to every swing makes things worse, because the system ends up
+							chasing random variation and moving prices for no reason.
+						</p>
+
+						<h3>Bias</h3>
+
+						<p align="justify">
+							If the error stays on the same side period after period, the model is biased. It may consistently
+							overstate demand at higher prices, or understate it in one region. Bias calls for diagnosis before
+							recalibration. A missing variable, a stale cost input, or a change in the data pipeline can all
+							produce it, and the right fix depends on which one it is.
+						</p>
+
+						<h3>A Change in Market Behavior</h3>
+
+						<p align="justify">
+							Sometimes the relationship between price and demand itself has changed. Re-estimating the demand
+							model on recent data and comparing its estimates with the original model can show this. Demand
+							shifted, a new competitor entered, or product quality changed. These can move the level of demand
+							or the substitution between products, not only the price elasticity.
+						</p>
+
+						<p align="justify">
+							A changed estimate is not proof of changed behavior, though. If the mix of customers or products
+							shifted, for example more price-sensitive customers arriving in one season, the average elasticity
+							moves even when no individual customer's behavior has changed. Check the mix first, by re-estimating
+							within stable segments or holding the composition fixed, before concluding the market itself
+							changed.
+						</p>
+
+						<hr />
+
+						<h2>When the Constraint Is Setting the Price</h2>
+
+						<p align="justify">
+							Constraints need the same attention as the model. Floors and ceilings exist for good reasons, such
+							as brand positioning, contracts, or fairness, and a binding constraint can be exactly the right call.
+						</p>
+
+						<p align="justify">
+							A simple diagnostic is how often prices land on a bound. If the optimizer keeps pushing against the
+							floor or the ceiling, the constraint is increasingly determining the realized price. Bounds are set for
+							the conditions at the time, and conditions move. I have seen price bands that were designed
+							correctly for the original objectives stay fixed after demand shifted with the season, so the
+							system kept optimizing inside limits that no longer fit. Repeated binding should trigger a review of
+							whether the bounds still match the business's objectives.
+						</p>
+
+						<hr />
+
+						<h2>What Governance Actually Decides</h2>
+
+						<p align="justify">
+							Governance is the layer that connects these checks to decisions. It establishes who watches the
+							system, when a gap triggers action, and how changes get evaluated. In practice, that covers a
+							handful of things.
+						</p>
+
+						<ul>
+							<li><strong>Ownership.</strong> One person or team owns the comparison between predicted and
+								realized outcomes for the system as a whole, not just for their own component.</li>
+							<li><strong>Thresholds agreed in advance.</strong> How large and how persistent a gap has to be
+								before it triggers a review is decided before launch, so a persistent gap leads to a review
+								instead of an open-ended discussion.</li>
+							<li><strong>Stopping rules.</strong> Each experiment's duration and decision rule, including any
+								rule for stopping early, are set before it starts, so no one ends a test prematurely because the
+								first numbers look good.</li>
+							<li><strong>A holdout.</strong> Where feasible, a small, randomly assigned share of traffic or
+								markets stays on the previous pricing logic, so the business keeps measuring what the system
+								actually adds. Random assignment matters here, because a hand-picked holdout can differ from the
+								rest for reasons that have nothing to do with pricing.</li>
+							<li><strong>Change control.</strong> Changes to the model, the constraints, or the objective are
+								reviewed and versioned before they go live, so when results move, it is clear what changed and
+								when.</li>
+							<li><strong>Scheduled re-checks.</strong> The objective and constraints are reviewed on a schedule,
+								because the business keeps moving even when the settings don't.</li>
+						</ul>
+
+						<p align="justify">
+							Put together, these turn monitoring into a loop. The system prices, the market responds, someone
+							compares the two, and the response depends on what kind of gap it is.
+						</p>
+
+						<div style="margin: 2rem 0; text-align: center;">
+							<img src="Plots/pricing-governance-loop.png"
+								 alt="The governance loop: the system recommends a price, the market responds, an owner compares predicted and realized outcomes, and the response depends on whether the gap is noise, bias, a change in behavior, or a binding constraint."
+								 width="1600" height="1354"
+								 style="width: 100%; max-width: 780px; height: auto;" />
+							<p style="color: #888; font-size: 0.85rem; margin-top: 0.5rem;">
+								The governance loop. Each kind of gap calls for a different response.
+							</p>
+						</div>
+
+						<hr />
+
+						<h2>A Practical Governance Sequence</h2>
+
+						<p align="justify">
+							Putting the pieces together, governing a pricing system can follow this order:
+						</p>
+
+						<ol>
+							<li><strong>Assign an owner for the whole system,</strong> separate from the owners of each
+								component.</li>
+							<li><strong>Log predictions, recommended and deployed prices, market conditions, and model
+								versions,</strong> so realized outcomes can be compared with what the system expected. A
+								recommended price and a deployed price are not always the same, because constraints and manual
+								overrides can come in between.</li>
+							<li><strong>Agree on thresholds in advance</strong> for how large and how persistent a gap has to be
+								before it triggers a review.</li>
+							<li><strong>Diagnose before acting.</strong> Separate noise, bias, and a change in behavior, and
+								check the customer and product mix before calling it a change in behavior.</li>
+							<li><strong>Track how often prices hit floors and ceilings,</strong> and review bounds that bind
+								repeatedly.</li>
+							<li><strong>Keep a randomized holdout and version every change,</strong> so the system's
+								contribution stays measurable.</li>
+							<li><strong>Re-check the objective and constraints on a schedule.</strong></li>
+						</ol>
+
+						<hr />
+
+						<h2>The Takeaway</h2>
+
+						<p align="justify">
+							An objective, constraints, guardrails, and experiments each do their own job. Control comes from
+							connecting them, comparing what the model expected with what the market did, and correcting when
+							the two diverge.
+						</p>
+
+						<hr />
+
+						<h2>Further Reading</h2>
+
+						<p align="justify">
+							Kohavi, R., Tang, D. and Xu, Y. (2020). <em>Trustworthy Online Controlled Experiments: A Practical
+							Guide to A/B Testing.</em> Cambridge University Press.
+						</p>
+
+						<p align="justify">
+							Talluri, K.T. and van Ryzin, G.J. (2004). <em>The Theory and Practice of Revenue Management.</em>
+							Springer.
+						</p>
+
+						<hr />
+
+						<p style="color: #888; font-size: 0.85rem;">
+							<a href="../blog.html">&larr; Back to Blog</a>
+						</p>
+
+					</section>
+
+				</div>
+			</div>
+
+			<!-- Sidebar -->
+			<div id="sidebar">
+				<div class="inner">
+
+					<div style="text-align: center; padding: 1.5rem 0 1rem 0;">
+						<img src="../images/MyImage6.png" alt="Dinesh R Poddaturi"
+							 style="width: 150px; height: 150px;
+									border-radius: 50%;
+									object-fit: cover;
+									border: 3px solid #f56a6a;" />
+						<p style="margin-top: 0.75rem;
+								  font-size: 0.9rem;
+								  font-weight: bold;
+								  color: #3d4449;">Dinesh R Poddaturi, PhD</p>
+						<p style="font-size: 0.8rem;
+								  color: #888;
+								  margin-top: -0.5rem;">Applied Economist<br/>
+								  Pricing • Industrial Organization • Causal Inference</p>
+					</div>
+
+					<nav id="menu">
+						<header class="major">
+							<h2>Menu</h2>
+						</header>
+						<ul>
+							<li><a href="../index.html">Homepage</a></li>
+							<li><a href="../research.html">Research &amp; Writing</a></li>
+							<li><a href="../blog.html">Blog</a></li>
+							<li><a href="../CV.html">CV</a></li>
+							<li><a href="../about.html">About</a></li>
+						</ul>
+					</nav>
+
+					<section>
+						<header class="major">
+							<h2>Social</h2>
+						</header>
+						<ul class="icons">
+							<li><a href="https://www.linkedin.com/in/dinesh-r-poddaturi/" class="icon brands fa-linkedin fa-5x" target="_blank">
+								<span class="label">Linkedin</span></a></li>
+							<li><a href="https://github.com/DineshPoddaturi" class="icon brands fa-github fa-5x" target="_blank">
+								<span class="label">Github</span></a></li>
+							<li><a href="https://ssrn.com/author=10964128" target="_blank">
+								<span class="label">SSRN</span></a></li>
+						</ul>
+					</section>
+
+					<section>
+						<header class="major">
+							<h2>Get in touch</h2>
+						</header>
+						<p>Please use either LinkedIn or the following email to get in touch.</p>
+						<ul class="contact">
+							<li class="icon solid fa-envelope">
+								<a href="mailto:dineshreddypoddaturi@gmail.com">dineshreddypoddaturi@gmail.com</a></li>
+						</ul>
+					</section>
+
+					<footer id="footer">
+						<p class="copyright">&copy; Dinesh R Poddaturi, 2026. All rights reserved.
+						Design: <a href="https://html5up.net">HTML5 UP</a></p>
+					</footer>
+
+				</div>
+			</div>
+
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>
