@@ -1,0 +1,296 @@
+<!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-73TQ3W78YM"></script>
+		<script>
+		  window.dataLayer = window.dataLayer || [];
+		  function gtag(){dataLayer.push(arguments);}
+		  gtag('js', new Date());
+		  gtag('config', 'G-73TQ3W78YM');
+		</script>
+
+		<title>When the Spillover Is the Effect | Dinesh R Poddaturi</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="A delivery platform pays some drivers a bonus and the A/B test shows bonus drivers delivering more. This post explains why that comparison cannot say whether capacity grew, why the spillover onto drivers without the bonus is part of the answer, and how a randomized saturation design measures it." />
+		<meta property="og:title" content="When the Spillover Is the Effect" />
+		<meta property="og:description" content="A delivery platform pays some drivers a bonus and the A/B test shows bonus drivers delivering more. This post explains why that comparison cannot say whether capacity grew, why the spillover onto drivers without the bonus is part of the answer, and how a randomized saturation design measures it." />
+		<meta property="og:url" content="https://dineshpoddaturi.github.io/blog/spillover-as-the-effect.html" />
+		<meta property="og:type" content="article" />
+		<link rel="icon" type="image/png" href="../favicon.png" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+	</head>
+	<body class="is-preload">
+
+		<div id="wrapper">
+
+			<div id="main">
+				<div class="inner">
+
+					<section>
+						<header class="main">
+							<h1>When the Spillover Is the Effect</h1>
+						</header>
+
+						<p style="color: #888; font-size: 0.85rem;">
+							December 2026 &nbsp;|&nbsp; Experimentation &nbsp;|&nbsp; Causal Inference &nbsp;|&nbsp;
+							<a href="../blog.html">&larr; Back to Blog</a>
+						</p>
+
+						<p align="justify" style="font-style: italic;">
+							An earlier post covered <a href="switchback-experiments.html">switchback experiments</a>, where
+							spillover is a problem to design around. This post looks at the opposite case: an experiment where
+							the spillover is part of what the business needs to know.
+						</p>
+
+						<hr class="major" />
+
+						<h2>The Bonus That Looked Like a Win</h2>
+
+						<p align="justify">
+							Say a delivery platform offers a Friday-night bonus to half its delivery drivers in a city. The goal is more delivery capacity, so more orders get delivered on the busiest night of the week. Drivers are randomly assigned to get the bonus or not, and after a month the A/B test looks great: drivers with the bonus completed about two more deliveries each than drivers without it.
+						</p>
+
+						<p align="justify">
+							The randomization is fine. The problem is what the comparison measures. Drivers in the same city draw on the same pool of orders, so a bonus that pulls one group of drivers onto the road can change how many orders the other group gets. Bonus drivers may simply be taking orders that drivers without the bonus would have delivered anyway.
+						</p>
+						<hr />
+
+						<h2>Same Gap, Different Answers</h2>
+
+						<p align="justify">
+							Picture a city with 100 drivers. On a normal Friday night, each makes 10 deliveries, so the city delivers 1,000 orders. Then half the drivers get the bonus. Here are two ways that night could go. The numbers are made up to show the idea.
+						</p>
+						<div class="table-wrapper">
+							<table>
+								<thead>
+									<tr>
+										<th></th>
+										<th>Case A</th>
+										<th>Case B</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td><strong>Each bonus driver</strong></td>
+										<td>11 deliveries (+1)</td>
+										<td>12 deliveries (+2)</td>
+									</tr>
+									<tr>
+										<td><strong>Each driver without the bonus</strong></td>
+										<td>9 deliveries (&minus;1)</td>
+										<td>10 deliveries (no change)</td>
+									</tr>
+									<tr>
+										<td><strong>Gap the A/B test reports</strong></td>
+										<td>2</td>
+										<td>2</td>
+									</tr>
+									<tr>
+										<td><strong>Total deliveries in the city</strong></td>
+										<td>1,000 (no change)</td>
+										<td>1,100 (+100)</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+
+						<p align="justify">
+							The A/B test sees the same gap in both cases. In Case A, bonus drivers just took orders from the others, and the city delivered nothing extra. In Case B, the others kept their orders, and the city delivered 100 more.
+						</p>
+
+						<p align="justify">
+							What separates the two is what happened to the drivers without the bonus. The A/B test can't see that, because those drivers are the group it compares against.
+						</p>
+						<hr />
+
+						<h2>Three Effects, Not One</h2>
+
+						<p align="justify">
+							The table shows three different things that the A/B number mixes together.
+						</p>
+
+						<ul>
+							<li><strong>Bonus drivers:</strong> how much their deliveries changed, compared with what they would deliver if nobody in the city got the bonus.</li>
+							<li><strong>Drivers without the bonus:</strong> how much theirs changed, against the same comparison. This is the spillover. It is negative if bonus drivers took their orders, and positive if faster service brought in more customers for everyone.</li>
+							<li><strong>The city:</strong> the change in total deliveries, against the same comparison. This is the overall effect, and it is what the platform cares about.</li>
+						</ul>
+
+						<p align="justify">
+							The A/B gap is the first of these minus the second. In Case A, bonus drivers gained one delivery and drivers without the bonus lost one, so the gap is two even though the city gained nothing. In Case B, bonus drivers gained two and drivers without the bonus were unaffected, so the same gap comes with 100 more deliveries. Economists call this gap the direct effect: the effect of getting the bonus yourself, at a given share of drivers paid.
+						</p>
+
+						<p align="justify">
+							In a <a href="switchback-experiments.html">switchback</a> or a geo test, the goal is to keep spillover out of the comparison, so that the treatment effect is measured cleanly. Here that would miss the point. The spillover is part of the answer, so the design has to measure it rather than remove it.
+						</p>
+						<hr />
+
+						<h2>Measuring It: A Randomized Saturation Design</h2>
+
+						<p align="justify">
+							One design that does this randomizes at two levels. First, each city is randomly assigned a saturation, meaning the share of its drivers who will get the bonus. Second, within each city, drivers are randomly chosen to receive it until that share is reached.
+						</p>
+
+						<p align="justify">
+							Suppose cities are assigned to three saturations: 0 percent, 25 percent and 75 percent. That creates three useful comparisons.
+						</p>
+
+						<p align="justify">
+							<strong>Drivers without the bonus, across cities.</strong> Take the drivers who did not get the bonus in the 75 percent cities, and compare their deliveries with drivers in the 0 percent cities, where nobody got a bonus. Neither group was paid. The only difference is that in the 75 percent cities, most of the drivers around them were. If they delivered fewer orders, the bonus pulled orders away from them. If they delivered more, the bonus helped them too. That difference estimates the spillover. Repeating the comparison with the 25 percent cities shows whether the spillover grows as more drivers are paid.
+						</p>
+
+						<p align="justify">
+							<strong>Drivers with and without the bonus, within a city.</strong> This is the usual A/B gap. It tells you how much more bonus drivers delivered than the drivers next to them. On its own it cannot say whether the city gained. Read next to the spillover, it shows how much of the gap came from drivers without the bonus losing orders.
+						</p>
+
+						<p align="justify">
+							<strong>Total deliveries, across cities.</strong> Compare total deliveries in the 25 and 75 percent cities with total deliveries in the 0 percent cities. This is the overall effect. It answers the platform's question directly: did paying the bonus to more drivers raise the number of orders the city delivered?
+						</p>
+						<hr />
+
+						<h2>Making Cities Comparable</h2>
+
+						<p align="justify">
+							Randomizing saturation across cities makes them comparable on average, but a platform may have only a few dozen cities, and chance alone can give the high saturation to the largest ones. A few steps make the comparison credible.
+						</p>
+
+						<p align="justify">
+							<strong>Stratify before randomizing.</strong> Group cities that are similar in size, order volume and driver supply, then randomize saturation within each group, so every saturation level gets a similar mix of cities.
+						</p>
+
+						<p align="justify">
+							<strong>Compare changes, not levels.</strong> Use each city's deliveries from before the test as a baseline and measure how much they changed. A city that was always busier then does not distort the result, and the estimate gets more precise.
+						</p>
+
+						<p align="justify">
+							<strong>Have enough cities.</strong> The overall effect is estimated from city totals, so the number of cities, not drivers, sets the precision. With three saturation levels, each needs enough cities to tell a real difference from noise.
+						</p>
+
+						<p align="justify">
+							<strong>Keep markets separate.</strong> The design assumes the spillover stays inside each city. If drivers move between neighboring cities to chase the bonus, it leaks across them and the 0 percent cities stop being a clean comparison. Smaller units, such as zones within a metro area, only work if drivers stay within them.
+						</p>
+						<hr />
+
+						<h2>What to Tell the Business</h2>
+
+						<p align="justify">
+							The decision rests on total deliveries, so the result to report is the overall effect: how much total deliveries rose at each saturation, and what the bonus cost per additional delivery. If total deliveries barely move while bonus drivers deliver more, the bonus is moving orders around rather than adding capacity, and the platform is paying for work that would have happened anyway.
+						</p>
+
+						<p align="justify">
+							The spillover estimate explains why. A large negative spillover means the bonus mainly redistributes orders, and a smaller or more targeted bonus might do as well. A positive spillover means faster service is drawing in demand, and the A/B gap was understating the gain.
+						</p>
+
+						<p align="justify">
+							Comparing bonus drivers with drivers without the bonus is still worth doing, but it cannot tell you whether the total went up. That takes a design built to measure what happened to everyone else.
+						</p>
+						<hr />
+
+						<h2>Further Reading</h2>
+
+						<p align="justify">
+							Poddaturi, D. R. (2026). <a href="switchback-experiments.html">Switchback Experiments</a>, and the open-source <a href="https://github.com/DineshPoddaturi/switchback-experiment-framework" target="_blank">Switchback Experiment Framework</a> on GitHub.
+						</p>
+
+						<p align="justify">
+							Crépon, B., Duflo, E., Gurgand, M., Rathelot, R. and Zamora, P. (2013). Do Labor Market Policies Have Displacement Effects? Evidence from a Clustered Randomized Experiment. <em>The Quarterly Journal of Economics</em> 128(2), 531&ndash;580. <a href="https://doi.org/10.1093/qje/qjt001" target="_blank">doi:10.1093/qje/qjt001</a>
+						</p>
+
+						<p align="justify">
+							Baird, S., Bohren, J. A., McIntosh, C. and Özler, B. (2018). Optimal Design of Experiments in the Presence of Interference. <em>The Review of Economics and Statistics</em> 100(5), 844&ndash;860. <a href="https://doi.org/10.1162/rest_a_00716" target="_blank">doi:10.1162/rest_a_00716</a>
+						</p>
+
+						<hr />
+
+						<p style="color: #888; font-size: 0.85rem;">
+							<a href="../blog.html">&larr; Back to Blog</a>
+						</p>
+
+					</section>
+
+
+
+				</div>
+			</div>
+
+			<!-- Sidebar -->
+			<div id="sidebar">
+				<div class="inner">
+
+					<div style="text-align: center; padding: 1.5rem 0 1rem 0;">
+						<img src="../images/MyImage6.png" alt="Dinesh R Poddaturi"
+							 style="width: 150px; height: 150px;
+									border-radius: 50%;
+									object-fit: cover;
+									border: 3px solid #f56a6a;" />
+						<p style="margin-top: 0.75rem;
+								  font-size: 0.9rem;
+								  font-weight: bold;
+								  color: #3d4449;">Dinesh R Poddaturi, PhD</p>
+						<p style="font-size: 0.8rem;
+								  color: #888;
+								  margin-top: -0.5rem;">Applied Economist<br/>
+								  Pricing • Industrial Organization • Causal Inference</p>
+					</div>
+
+					<nav id="menu">
+						<header class="major">
+							<h2>Menu</h2>
+						</header>
+						<ul>
+							<li><a href="../index.html">Homepage</a></li>
+							<li><a href="../research.html">Research &amp; Writing</a></li>
+							<li><a href="../blog.html">Blog</a></li>
+							<li><a href="../CV.html">CV</a></li>
+							<li><a href="../about.html">About</a></li>
+						</ul>
+					</nav>
+
+					<section>
+						<header class="major">
+							<h2>Social</h2>
+						</header>
+						<ul class="icons">
+							<li><a href="https://www.linkedin.com/in/dinesh-r-poddaturi/" class="icon brands fa-linkedin fa-5x" target="_blank">
+								<span class="label">Linkedin</span></a></li>
+							<li><a href="https://github.com/DineshPoddaturi" class="icon brands fa-github fa-5x" target="_blank">
+								<span class="label">Github</span></a></li>
+							<li><a href="https://ssrn.com/author=10964128" target="_blank">
+								<span class="label">SSRN</span></a></li>
+						</ul>
+					</section>
+
+					<section>
+						<header class="major">
+							<h2>Get in touch</h2>
+						</header>
+						<p>Please use either LinkedIn or the following email to get in touch.</p>
+						<ul class="contact">
+							<li class="icon solid fa-envelope">
+								<a href="mailto:dineshreddypoddaturi@gmail.com">dineshreddypoddaturi@gmail.com</a></li>
+						</ul>
+					</section>
+
+					<footer id="footer">
+						<p class="copyright">&copy; Dinesh R Poddaturi, 2026. All rights reserved.
+						Design: <a href="https://html5up.net">HTML5 UP</a></p>
+					</footer>
+
+				</div>
+			</div>
+
+		</div>
+
+		<script src="../assets/js/jquery.min.js"></script>
+		<script src="../assets/js/browser.min.js"></script>
+		<script src="../assets/js/breakpoints.min.js"></script>
+		<script src="../assets/js/util.js"></script>
+		<script src="../assets/js/main.js"></script>
+
+	</body>
+</html>
